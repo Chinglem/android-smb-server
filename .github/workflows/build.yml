@@ -1,0 +1,46 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '17'
+
+      - name: Install Android workload
+        run: dotnet workload install android
+
+      - name: Install Android SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" "build-tools;35.0.1" "platform-tools" > /dev/null
+
+      - name: Publish APK
+        run: |
+          dotnet publish src/SmbServerAndroid -c Release -f net9.0-android -o output
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: smb-server-apk
+          path: output/*.apk
+          if-no-files-found: error
+
+      - name: Checksum
+        run: |
+          cd output && sha256sum *.apk | tee SHA256SUMS.txt
