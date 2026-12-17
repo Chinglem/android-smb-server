@@ -1,0 +1,40 @@
+# ── 构建产物 ──
+bin/
+obj/
+*.apk
+*.aab
+*.apks
+output/
+*.user
+*.suo
+
+# ── 本机工具链与缓存（体积巨大，不入库）──
+android-sdk/
+sdk_dl/
+splits_*/
+smblib_src/
+*.zip
+*.xz
+*.7z
+*.log
+
+# ── 签名材料（绝不入库）──
+*.keystore
+*.jks
+keystore.properties
+*.p12
+*.pfx
+
+# ── 原始样本与逆向资料（切勿公开）──
+*.app
+*.splits
+*.dat
+alsultan.smbserver*
+
+# ── IDE / 系统 ──
+.vs/
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

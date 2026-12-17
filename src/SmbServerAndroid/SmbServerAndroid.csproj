@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-android</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.fanbianyi.smbserver</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <SupportedOSPlatformVersion>23</SupportedOSPlatformVersion>
+    <MinSdkVersion>23</MinSdkVersion>
+    <!-- targetSdk 29：配合 requestLegacyExternalStorage 直读全盘（含 SD 卡）。
+         Android 11+ 官方仍为 targetSdk<=29 保留 legacy 存储模式。 -->
+    <TargetSdkVersion>29</TargetSdkVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SmbServerAndroid</AssemblyName>
+    <RootNamespace>SmbServerAndroid</RootNamespace>
+    <AndroidEnableMultiDex>true</AndroidEnableMultiDex>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SMBLibrary" Version="1.5.8.1" />
+    <PackageReference Include="Xamarin.AndroidX.Core" Version="1.13.1.3" />
+  </ItemGroup>
+</Project>
