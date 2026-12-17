@@ -1,12 +1,6 @@
 # SMB Server for Android
 
-[![Build APK](https://github.com/bdzdq/android-smb-server/actions/workflows/build.yml/badge.svg)](https://github.com/bdzdq/android-smb-server/actions/workflows/build.yml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Android%206%2B-green.svg)](#)
-
 一个轻量的 Android SMB / CIFS 文件共享服务器：把手机构成局域网共享盘，电脑、电视盒子、NAS 客户端都能直接访问。
-
-![icon](docs/screenshots/icon.png)
 
 > **作者：bdzdq**
 
@@ -25,12 +19,6 @@
 - SMB1 / SMB2 / SMB3 协议开关
 - 开机自启、配置持久化
 - 只读自动降级：系统禁止写入的目录自动以只读方式共享并提示
-
-## 截图
-
-| 主界面 | 底部署名 |
-|---|---|
-| ![main](docs/screenshots/01-main.png) | ![bottom](docs/screenshots/02-bottom.png) |
 
 ## 快速开始
 
