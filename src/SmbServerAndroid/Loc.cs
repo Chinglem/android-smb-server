@@ -35,7 +35,7 @@ public static class Loc
     {
         // 通用
         ["app_title"] = ("SMB 服务器", "SMB Server"),
-        ["author"] = ("作者：板凳炸地球", "Author: 板凳炸地球"),
+        ["author"] = ("作者：bdzdq", "Author: bdzdq"),
         ["lang_btn"] = ("EN", "中文"),
         ["ok"] = ("知道了", "OK"),
         ["cancel"] = ("取消", "Cancel"),

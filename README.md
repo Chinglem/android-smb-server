@@ -8,7 +8,7 @@
 
 ![icon](docs/screenshots/icon.png)
 
-> **作者：板凳炸地球**
+> **作者：bdzdq**
 
 中文 | [English](#english)
 
@@ -126,7 +126,7 @@ dotnet publish src/SmbServerAndroid -c Release -f net9.0-android -o output
 
 ## License
 
-[Apache License 2.0](LICENSE) © 2026 板凳炸地球
+[Apache License 2.0](LICENSE) © 2026 bdzdq
 
 ---
 
@@ -171,4 +171,4 @@ dotnet publish src/SmbServerAndroid -c Release -f net9.0-android -o output
 
 ### License
 
-[Apache License 2.0](LICENSE) © 2026 板凳炸地球
+[Apache License 2.0](LICENSE) © 2026 bdzdq
