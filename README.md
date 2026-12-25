@@ -42,6 +42,16 @@ adb install -r com.fanbianyi.smbserver-Signed.apk
 
 > 默认账号 `smbuser / smbpass` 仅用于开箱测试，**请务必修改为你自己的密码**。
 
+### 开机自动启动
+
+1. 打开应用并授权，选择共享目录，修改默认密码，配置端口和共享名。点「启动服务器」并确认能访问共享。
+2. 在「启动服务器」和「停止服务器」下方勾选「开机自动启动 SMB 服务器」。开关默认关闭，勾选后立即保存。修改其他配置后请点「保存配置」或重新启动服务器。
+3. 如果系统有自启动或后台运行管理，请允许本应用运行。重启并首次解锁设备，无需打开应用，直接从另一台设备访问共享。
+
+开机时会读取已保存的账号、端口、445 转发选项、目录和协议。共享存储未就绪时每 5 秒重试一次，最多等待 60 秒。等待期间取消勾选或点「停止服务器」会取消本次等待。手动停止已运行的服务只对本次开机有效。
+
+若启动失败，打开应用查看「上次错误」。系统强行停止应用后，需要先手动打开一次。若系统屏蔽了开机广播，应用无法记录这次启动。
+
 ### 关于 445 端口
 
 Android 禁止普通应用绑定 445 等特权端口。本应用始终监听高位端口（默认 1445），勾选「使用 445 端口」并授予 root 后，由 root 在 `nat` 表做重定向：
@@ -130,7 +140,8 @@ A lightweight SMB / CIFS file server for Android — turn your phone into a LAN 
 - Pick any shared folder (internal storage, SD card, USB)
 - Prominent IP card with network type and full UNC path, one-tap copy
 - Chinese / English UI
-- SMB1/2/3 toggles, boot auto-start, persistent settings
+- SMB1/2/3 toggles and persistent settings
+- Optional **Start SMB server on boot** checkbox below Start/Stop (off by default). Save a shared folder and change the default password first. After reboot, unlock the device once. The server waits up to one minute for storage. Allow background activity and auto-start in system settings if required.
 - Automatic read-only fallback when the OS forbids writes
 
 ### Quick start

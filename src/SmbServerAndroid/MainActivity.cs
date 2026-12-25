@@ -106,6 +106,22 @@ public sealed class MainActivity : Activity
         ctl.AddView(stopBtn, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WrapContent, 1));
         root.AddView(ctl);
 
+        var autoStart = new CheckBox(this)
+        {
+            Text = T("boot_start"),
+            Checked = _cfg.AutoStartOnBoot
+        };
+        root.AddView(autoStart);
+        root.AddView(new TextView(this) { Text = T("boot_hint"), TextSize = 12 });
+        autoStart.CheckedChange += (_, e) =>
+        {
+            _cfg.AutoStartOnBoot = e.IsChecked;
+            if (e.IsChecked)
+                Toast.MakeText(this, T("boot_save_hint"), ToastLength.Long)?.Show();
+            else
+                SmbService.CancelPendingBoot();
+        };
+
         // ─── 配置 ───
         root.AddView(Section(T("sec_config")));
         _port = Field(root, T("lbl_port"), "1445", InputTypes.ClassNumber);
@@ -444,7 +460,8 @@ public sealed class MainActivity : Activity
         else
         {
             _status.Text = T("status_stopped");
-            _detail.Text = string.IsNullOrEmpty(e.LastError) ? "" : T("last_error", e.LastError);
+            var error = _cfg.StartupError;
+            _detail.Text = string.IsNullOrEmpty(error) ? "" : T("last_error", error);
         }
     }
 
@@ -486,20 +503,11 @@ public sealed class MainActivity : Activity
         _cfg.Save(cfg);
         RequestNotificationsIfNeeded();
 
-        var intent = new Intent(this, typeof(SmbService));
-        intent.SetAction(SmbService.ActionStart);
-        intent.PutExtra(SmbService.ExtraPort, cfg.Port);
-        intent.PutExtra(SmbService.ExtraUse445, cfg.UsePort445);
-        intent.PutExtra(SmbService.ExtraUsername, cfg.Username);
-        intent.PutExtra(SmbService.ExtraPassword, cfg.Password);
-        intent.PutExtra(SmbService.ExtraSharePath, cfg.SharePath);
-        intent.PutExtra(SmbService.ExtraShareName, cfg.ShareName);
-        intent.PutExtra(SmbService.ExtraSmb1, cfg.EnableSmb1);
-        intent.PutExtra(SmbService.ExtraSmb2, cfg.EnableSmb2);
-        intent.PutExtra(SmbService.ExtraSmb3, cfg.EnableSmb3);
-
-        if (Build.VERSION.SdkInt >= BuildVersionCodes.O) StartForegroundService(intent);
-        else StartService(intent);
+        if (!SmbService.RequestStart(this, false))
+        {
+            RefreshStatus();
+            return;
+        }
 
         Toast.MakeText(this, T("starting"), ToastLength.Short)?.Show();
         new Handler(Looper.MainLooper!).PostDelayed(() =>

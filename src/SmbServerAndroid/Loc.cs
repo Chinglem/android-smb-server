@@ -65,6 +65,12 @@ public static class Loc
         // 控制
         ["btn_start"] = ("▶ 启动服务器", "▶ Start Server"),
         ["btn_stop"] = ("⏹ 停止服务器", "⏹ Stop Server"),
+        ["boot_start"] = ("开机自动启动 SMB 服务器", "Start SMB server on boot"),
+        ["boot_hint"] = ("开关立即生效。设备重启并首次解锁后，使用已保存的配置启动。请允许系统自启动和后台运行。",
+                         "The switch saves immediately. After reboot and first unlock, the server uses saved settings. Allow auto-start and background activity in system settings."),
+        ["boot_save_hint"] = ("请先设置密码和共享目录，保存配置或启动一次服务器。", "Set a password and shared folder, then save settings or start the server once."),
+        ["boot_wait"] = ("正在等待共享目录就绪…", "Waiting for the shared folder…"),
+        ["boot_missing"] = ("开机自启需要已保存的共享目录。", "Save a shared folder for startup on boot."),
         ["starting"] = ("正在启动…", "Starting…"),
         ["stopped_toast"] = ("已停止", "Stopped"),
 

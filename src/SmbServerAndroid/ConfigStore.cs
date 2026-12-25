@@ -1,5 +1,4 @@
 using Android.Content;
-using System.Text.Json;
 
 namespace SmbServerAndroid;
 
@@ -13,6 +12,19 @@ public sealed class ConfigStore
 
     private ISharedPreferences Prefs =>
         _ctx.GetSharedPreferences(PREF, FileCreationMode.Private)!;
+
+    // Keep this preference separate so saving a running configuration never resets it.
+    public bool AutoStartOnBoot
+    {
+        get => Prefs.GetBoolean("autoStartOnBoot", false);
+        set => Prefs.Edit()!.PutBoolean("autoStartOnBoot", value)!.Apply();
+    }
+
+    public string StartupError
+    {
+        get => Prefs.GetString("startupError", "") ?? "";
+        set => Prefs.Edit()!.PutString("startupError", value)!.Apply();
+    }
 
     public SmbConfig Load()
     {
